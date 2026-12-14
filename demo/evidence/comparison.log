@@ -1,0 +1,141 @@
+Production Commitkin App 2043789 (commitkin), check run 151636814365
+Consumer workflow 49284879639, execution 01a2747f-76e9-71a9-ae62-bd87fd35ad5e
+Result: regression (candidate_failed)
+Producer commitkin/demo-protocol-http1 PR 1
+Base 0ea6fc421621b0ff4d35f6e42a2fe80e17863f3e from 6e4af8c818f7af8f0d77e0dc60e3c4f85f64df59
+Head f8f2e422ef357e85b7ddfa098a935c7ec3131303 from df655f3ff884e3e78bc1168f9728b6c3bd05b7eb
+Proposed merge 0135193f0f0f2fa990c0c407604d3e0452e448d4 (same tree as head)
+Consumer commitkin/demo-webmock-protocol-http1 8b3e1c54e21695d740baed338d571bde46ea16e8
+WebMock 3.26.2 ce700d989d015ace217f0c2720910abff25a029d, reconstructed lockfile
+ruby:3.4.8-bookworm@sha256:414d93f64867bcb587aefa61cb77141a2464f0bb9cff30a05044c6341c0a9450
+bundle exec rspec -r ./demo/provenance.rb spec/acceptance/async_http_client/async_http_client_spec.rb -e 'multiple values for the same header'
+
+Test excerpts in order, omitting Actions prefixes, terminal colors, setup and cleanup.
+
+Base
+
+COMMITKIN_BUNDLE {"installed":"a930f0ba5099b3ef46cf00b0cd1ad4e139196b242e468d9bdd253cb451ab516a","dependencies":"929e6fe6bd16ff7820d4af22c8c4959967663415cfcf378869cd8f1c3ea899a3","artifact":"a930f0ba5099b3ef46cf00b0cd1ad4e139196b242e468d9bdd253cb451ab516a"}
+COMMITKIN_TEST_START
+You are using Curb 1.6.0. WebMock is known to work with Curb >= 0.7.16, < 1.3, except versions 0.8.7. It may not work with this version.
+No network connectivity. Only examples which do not make real network connections will run.
+Run options:
+  include {full_description: /multiple\ values\ for\ the\ same\ header/}
+  exclude {without_webmock: true, net_connect: true}
+Selected: Async::HTTP::Client with WebMock allows a response with multiple values for the same header to be recorded and played back exactly as-is
+ruby 3.4.8 (2025-12-17 revision 995b59f666) +PRISM [x86_64-linux], Bundler 2.6.9, NO_CONNECTION=1
+.webmock-3.26.2 at /work
+async-http-0.99.0 at /usr/local/bundle/gems/async-http-0.99.0
+protocol-http-0.70.0 at /usr/local/bundle/gems/protocol-http-0.70.0
+protocol-http1-0.39.0 at /tmp/commitkin-gem-20261214-1-qnzn0i/gems/protocol-http1-0.39.0
+write_response at /tmp/commitkin-gem-20261214-1-qnzn0i/gems/protocol-http1-0.39.0/lib/protocol/http1/connection.rb:279, Reason defined: true
+build_webmock_response at /work/lib/webmock/http_lib_adapters/async_http_client_adapter.rb:108
+cb8854b0821915560ebfdbdf53b31fe386c28faf04e6c42f881e223b78f1aa4f  /tmp/commitkin-gem-20261214-1-qnzn0i/gems/protocol-http1-0.39.0/lib/protocol/http1/connection.rb
+080c732ed7439debf425d2688b8056728a3b39e06142b44dfbdc0c8a04e2fa0a  /work/lib/webmock/http_lib_adapters/async_http_client_adapter.rb
+4a3040f4970b9ec937e71ab83668182824e4108f091d3730902dc2c81b22cdec  spec/acceptance/async_http_client/async_http_client_spec_helper.rb
+8962e57e8a814e57e04b098f39a9d9e8bbf6a071454770acc6f0cdfabf00a862  spec/acceptance/async_http_client/async_http_client_spec.rb
+56c8a218c7c0095ab7d7a5528ae64b3708c2797bf944fbef263cad02c402452e  spec/acceptance/shared/complex_cross_concern_behaviors.rb
+6198a4b8315b0a7ee2d13b7ac9318b9b61ca1fbf3fa74de0e92d55127d19cf59  Gemfile.lock
+
+
+Finished in 0.13002 seconds (files took 0.54102 seconds to load)
+1 example, 0 failures
+
+Proposed merge
+
+COMMITKIN_BUNDLE {"installed":"61738784ce15bd60a2b0ac9e33960946e249fa2cc583102da5985873f05ea844","dependencies":"929e6fe6bd16ff7820d4af22c8c4959967663415cfcf378869cd8f1c3ea899a3","artifact":"61738784ce15bd60a2b0ac9e33960946e249fa2cc583102da5985873f05ea844"}
+COMMITKIN_TEST_START
+You are using Curb 1.6.0. WebMock is known to work with Curb >= 0.7.16, < 1.3, except versions 0.8.7. It may not work with this version.
+No network connectivity. Only examples which do not make real network connections will run.
+Run options:
+  include {full_description: /multiple\ values\ for\ the\ same\ header/}
+  exclude {without_webmock: true, net_connect: true}
+Selected: Async::HTTP::Client with WebMock allows a response with multiple values for the same header to be recorded and played back exactly as-is
+ruby 3.4.8 (2025-12-17 revision 995b59f666) +PRISM [x86_64-linux], Bundler 2.6.9, NO_CONNECTION=1
+Fwebmock-3.26.2 at /work
+async-http-0.99.0 at /usr/local/bundle/gems/async-http-0.99.0
+protocol-http-0.70.0 at /usr/local/bundle/gems/protocol-http-0.70.0
+protocol-http1-0.39.0 at /tmp/commitkin-gem-20261214-1-ebi9wf/gems/protocol-http1-0.39.0
+write_response at /tmp/commitkin-gem-20261214-1-ebi9wf/gems/protocol-http1-0.39.0/lib/protocol/http1/connection.rb:279, Reason defined: false
+build_webmock_response at /work/lib/webmock/http_lib_adapters/async_http_client_adapter.rb:108
+2328a0803ad38335f331da047ff13630112a673a1c2a30194083a8300176f396  /tmp/commitkin-gem-20261214-1-ebi9wf/gems/protocol-http1-0.39.0/lib/protocol/http1/connection.rb
+080c732ed7439debf425d2688b8056728a3b39e06142b44dfbdc0c8a04e2fa0a  /work/lib/webmock/http_lib_adapters/async_http_client_adapter.rb
+4a3040f4970b9ec937e71ab83668182824e4108f091d3730902dc2c81b22cdec  spec/acceptance/async_http_client/async_http_client_spec_helper.rb
+8962e57e8a814e57e04b098f39a9d9e8bbf6a071454770acc6f0cdfabf00a862  spec/acceptance/async_http_client/async_http_client_spec.rb
+56c8a218c7c0095ab7d7a5528ae64b3708c2797bf944fbef263cad02c402452e  spec/acceptance/shared/complex_cross_concern_behaviors.rb
+6198a4b8315b0a7ee2d13b7ac9318b9b61ca1fbf3fa74de0e92d55127d19cf59  Gemfile.lock
+
+
+Failures:
+
+  1) Async::HTTP::Client with WebMock allows a response with multiple values for the same header to be recorded and played back exactly as-is
+     Failure/Error: ::Protocol::HTTP1::Reason::DESCRIPTIONS[response.status]
+
+     NameError:
+       uninitialized constant Protocol::HTTP1::Reason
+     Shared Example Group: "complex cross-concern behaviors" called from ./spec/acceptance/webmock_shared.rb:48
+     Shared Example Group: "with WebMock" called from ./spec/acceptance/async_http_client/async_http_client_spec.rb:13
+     # ./lib/webmock/http_lib_adapters/async_http_client_adapter.rb:115:in 'Async::HTTP::WebMockClientWrapper#build_webmock_response'
+     # ./lib/webmock/http_lib_adapters/async_http_client_adapter.rb:76:in 'Async::HTTP::WebMockClientWrapper#call'
+     # /usr/local/bundle/gems/protocol-http-0.70.0/lib/protocol/http/methods.rb:83:in 'block (2 levels) in <class:Methods>'
+     # ./spec/acceptance/async_http_client/async_http_client_spec_helper.rb:24:in 'block (2 levels) in AsyncHttpClientSpecHelper#http_request'
+     # /usr/local/bundle/gems/async-http-0.99.0/lib/async/http/client.rb:82:in 'Async::HTTP::Client.open'
+     # ./spec/acceptance/async_http_client/async_http_client_spec_helper.rb:23:in 'block in AsyncHttpClientSpecHelper#http_request'
+     # /usr/local/bundle/gems/async-2.46.0/lib/async/task.rb:225:in 'block in Async::Task#run'
+     # /usr/local/bundle/gems/async-2.46.0/lib/async/task.rb:528:in 'block in Async::Task#schedule'
+
+Finished in 0.12881 seconds (files took 0.55892 seconds to load)
+1 example, 1 failure
+
+Failed examples:
+
+rspec './spec/acceptance/async_http_client/async_http_client_spec.rb[1:1:15]' # Async::HTTP::Client with WebMock allows a response with multiple values for the same header to be recorded and played back exactly as-is
+
+Repeat proposed merge
+
+COMMITKIN_BUNDLE {"installed":"61738784ce15bd60a2b0ac9e33960946e249fa2cc583102da5985873f05ea844","dependencies":"929e6fe6bd16ff7820d4af22c8c4959967663415cfcf378869cd8f1c3ea899a3","artifact":"61738784ce15bd60a2b0ac9e33960946e249fa2cc583102da5985873f05ea844"}
+COMMITKIN_TEST_START
+You are using Curb 1.6.0. WebMock is known to work with Curb >= 0.7.16, < 1.3, except versions 0.8.7. It may not work with this version.
+No network connectivity. Only examples which do not make real network connections will run.
+Run options:
+  include {full_description: /multiple\ values\ for\ the\ same\ header/}
+  exclude {without_webmock: true, net_connect: true}
+Selected: Async::HTTP::Client with WebMock allows a response with multiple values for the same header to be recorded and played back exactly as-is
+ruby 3.4.8 (2025-12-17 revision 995b59f666) +PRISM [x86_64-linux], Bundler 2.6.9, NO_CONNECTION=1
+Fwebmock-3.26.2 at /work
+async-http-0.99.0 at /usr/local/bundle/gems/async-http-0.99.0
+protocol-http-0.70.0 at /usr/local/bundle/gems/protocol-http-0.70.0
+protocol-http1-0.39.0 at /tmp/commitkin-gem-20261214-1-re9e3u/gems/protocol-http1-0.39.0
+write_response at /tmp/commitkin-gem-20261214-1-re9e3u/gems/protocol-http1-0.39.0/lib/protocol/http1/connection.rb:279, Reason defined: false
+build_webmock_response at /work/lib/webmock/http_lib_adapters/async_http_client_adapter.rb:108
+2328a0803ad38335f331da047ff13630112a673a1c2a30194083a8300176f396  /tmp/commitkin-gem-20261214-1-re9e3u/gems/protocol-http1-0.39.0/lib/protocol/http1/connection.rb
+080c732ed7439debf425d2688b8056728a3b39e06142b44dfbdc0c8a04e2fa0a  /work/lib/webmock/http_lib_adapters/async_http_client_adapter.rb
+4a3040f4970b9ec937e71ab83668182824e4108f091d3730902dc2c81b22cdec  spec/acceptance/async_http_client/async_http_client_spec_helper.rb
+8962e57e8a814e57e04b098f39a9d9e8bbf6a071454770acc6f0cdfabf00a862  spec/acceptance/async_http_client/async_http_client_spec.rb
+56c8a218c7c0095ab7d7a5528ae64b3708c2797bf944fbef263cad02c402452e  spec/acceptance/shared/complex_cross_concern_behaviors.rb
+6198a4b8315b0a7ee2d13b7ac9318b9b61ca1fbf3fa74de0e92d55127d19cf59  Gemfile.lock
+
+
+Failures:
+
+  1) Async::HTTP::Client with WebMock allows a response with multiple values for the same header to be recorded and played back exactly as-is
+     Failure/Error: ::Protocol::HTTP1::Reason::DESCRIPTIONS[response.status]
+
+     NameError:
+       uninitialized constant Protocol::HTTP1::Reason
+     Shared Example Group: "complex cross-concern behaviors" called from ./spec/acceptance/webmock_shared.rb:48
+     Shared Example Group: "with WebMock" called from ./spec/acceptance/async_http_client/async_http_client_spec.rb:13
+     # ./lib/webmock/http_lib_adapters/async_http_client_adapter.rb:115:in 'Async::HTTP::WebMockClientWrapper#build_webmock_response'
+     # ./lib/webmock/http_lib_adapters/async_http_client_adapter.rb:76:in 'Async::HTTP::WebMockClientWrapper#call'
+     # /usr/local/bundle/gems/protocol-http-0.70.0/lib/protocol/http/methods.rb:83:in 'block (2 levels) in <class:Methods>'
+     # ./spec/acceptance/async_http_client/async_http_client_spec_helper.rb:24:in 'block (2 levels) in AsyncHttpClientSpecHelper#http_request'
+     # /usr/local/bundle/gems/async-http-0.99.0/lib/async/http/client.rb:82:in 'Async::HTTP::Client.open'
+     # ./spec/acceptance/async_http_client/async_http_client_spec_helper.rb:23:in 'block in AsyncHttpClientSpecHelper#http_request'
+     # /usr/local/bundle/gems/async-2.46.0/lib/async/task.rb:225:in 'block in Async::Task#run'
+     # /usr/local/bundle/gems/async-2.46.0/lib/async/task.rb:528:in 'block in Async::Task#schedule'
+
+Finished in 0.12852 seconds (files took 0.54904 seconds to load)
+1 example, 1 failure
+
+Failed examples:
+
+rspec './spec/acceptance/async_http_client/async_http_client_spec.rb[1:1:15]' # Async::HTTP::Client with WebMock allows a response with multiple values for the same header to be recorded and played back exactly as-is
