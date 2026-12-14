@@ -42,6 +42,7 @@ jobs:
       COMMITKIN_RUST_POSTGRES: ""
       COMMITKIN_RUST_SETUP: ""
       COMMITKIN_RUST_BUILD_SETUP: ""
+      # Match the local WebMock control on Ruby 3.4.8 and Bundler 2.6.9.
       COMMITKIN_RUBYGEMS_IMAGE: ruby:3.4.8-bookworm@sha256:414d93f64867bcb587aefa61cb77141a2464f0bb9cff30a05044c6341c0a9450
       COMMITKIN_RUBYGEMS_PREPARED: "false"
       COMMITKIN_RUBYGEMS_POSTGRES: ""
