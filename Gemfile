@@ -1,5 +1,9 @@
 source 'https://rubygems.org/'
 
+# Curb 1.6.0 writes parallel probe results to curb_config.h in completion
+# order. Run them serially so the header and native debug info are reproducible.
+ENV['EXTCONF_JOBS'] = '1'
+
 gemspec
 
 # FIXME: This is a workaround to resolve the following error in Ruby 3.5:
